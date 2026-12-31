@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Operación: Vice</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="sniper-vignette" aria-hidden="true"></div>
+
+  <header class="hud" id="hud" hidden>
+    <div class="hud-left">
+      <div class="score-box" id="mission-badge">JUGADOR · MISIÓN 1 · 0 / 2</div>
+      <div class="mission-tip" id="mission-tip">Elimina 2 corazones antes de que acabe el tiempo</div>
+      <div class="timer-box" id="timer-box">TIEMPO: 00:40</div>
+    </div>
+    <div class="hud-right">
+      <div class="lives-box" id="lives-box" aria-label="Vidas">♥ ♥ ♥</div>
+      <div class="stars" id="stars" aria-label="Progreso">
+        <span class="star">★</span>
+        <span class="star">★</span>
+        <span class="star">★</span>
+      </div>
+      <div class="ammo-box" id="ammo-box">AMMO: 6 / 6</div>
+    </div>
+  </header>
+
+  <div class="radar-container" id="game-radar" hidden aria-hidden="true">
+    <div class="radar-scan"></div>
+    <div class="radar-blip blip-1"></div>
+    <div class="radar-blip blip-2"></div>
+  </div>
+
+  <main class="screen active" id="start-screen">
+    <h1 class="gta-title">OPERACIÓN: 31</h1>
+    <p class="subtitle">
+      Sistema de prueba v1.0. Supera las <strong>3 misiones de francotirador</strong> contrarreloj sin perder tus vidas.
+      Mueve la mira y haz clic en PC o doble toque en la pantalla del celular para disparar.
+    </p>
+    <button class="btn-neon" id="btn-start" type="button">INICIAR PRUEBA</button>
+  </main>
+
+  <section id="game-area" aria-label="Área de tiro">
+    <div id="scope-reticle" aria-hidden="true">
+      <span class="reticle-dot"></span>
+      <span class="reticle-tag">SCOPE 4X</span>
+    </div>
+
+    <div class="fps-weapon-container" id="fps-weapon" aria-hidden="true">
+      <img src="./arma.png" alt="" class="fps-gun" onerror="this.style.display='none'" />
+      <div class="barrel-flash" id="barrel-flash"></div>
+    </div>
+
+    <div class="fps-decor-buttons" aria-hidden="true">
+      <div class="fps-btn">🎯</div>
+      <div class="fps-btn">🔄</div>
+      <div class="fps-btn">⚡</div>
+    </div>
+  </section>
+
+  <section class="screen" id="passed-screen">
+    <div class="mission-passed-text">MISSION PASSED!</div>
+    <div class="respect-text">RESPECT +</div>
+    <p class="subtitle">Prueba superada. Reclama tu sorpresa.</p>
+    <button class="btn-neon" id="btn-video" type="button">VER SORPRESA FINAL</button>
+  </section>
+
+  <section class="screen screen--video" id="video-screen">
+    <h1 class="gta-title gta-title--sm">GRACIAS POR ESTE 2026</h1>
+    <div class="video-wrapper">
+      <video id="surprise-video" controls playsinline webkit-playsinline preload="metadata">
+        <source src="video.mp4" type="video/mp4" />
+        Tu navegador no soporta el video.
+      </video>
+    </div>
+
+    <div class="love-letter">
+      <p>Dicen por ahí que siempre hay alguien que es la excepción a la regla, y de todas las cosas que no veía venir este año, tú fuiste la mejor.</p>
+      <p>Llegaste de la nada, cambiaste mis planes y me hiciste romper reglas que tenía clarísimas; y te ganaste mi corazón de una manera inexplicable.</p>
+      <p>Gracias, amor, por darle este giro tan bonito al cierre de mi año y por todo lo que hemos vivido juntos. ❤️</p>
+    </div>
+  </section>
+
+  <audio id="bg-music" src="./musica.mp3" loop preload="auto"></audio>
+
+  <div id="muzzle-flash" aria-hidden="true"></div>
+  <script src="game.js" defer></script>
+</body>
+</html>
